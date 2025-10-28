@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Customer</title>
+</head>
+<body>
+<h1>Delete Customer</h1>
+<h3>Are You Sure You Want To Delete {{ customer.name }}?</h3>
+<form method="post">
+  {% csrf_token %}
+
+  <button type="submit">Yes,Delete</button>
+
+</form>
+<a href="{% url 'customers_list' %}">Cancel</a>
+
+</body>
+</html>

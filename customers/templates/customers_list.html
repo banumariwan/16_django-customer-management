@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers List</title>
+</head>
+<body>
+<h1>Customers List</h1>
+<a href="{% url 'add_customer' %}">➕ Add Customer</a>
+
+
+
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>City</th>
+    <th>Actions</th>
+  </tr>
+  {% for c in customers %}
+  <tr>
+    <td>{{ c.name }}</td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.phone }}</td>
+    <td>{{ c.city }}</td>
+    <td>
+      <a href="{% url 'update_customer' c.id %}">Edit</a> |
+      <a href="{% url 'delete_customer' c.id %}">Delete</a>
+    </td>
+  </tr>
+
+  {% endfor %}
+</table>
+
+
+
+</body>
+</html>
